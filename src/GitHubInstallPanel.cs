@@ -251,8 +251,8 @@ namespace ModMenu
 
                 var row = UiBuilder.CreateImage("Feat_" + entry.ModId, _featuredListContent, ParchmentTheme.CardSprite, ParchmentTheme.ParchmentMain, Image.Type.Sliced);
                 var rowLe = row.gameObject.AddComponent<LayoutElement>();
-                rowLe.minHeight = 76f;
-                rowLe.preferredHeight = 76f;
+                rowLe.minHeight = 82f;
+                rowLe.preferredHeight = 82f;
                 rowLe.flexibleHeight = 0f;
 
                 var hlg = row.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -267,10 +267,10 @@ namespace ModMenu
                 // Monogram tile
                 var tile = UiBuilder.CreateImage("Tile", row.transform, ParchmentTheme.CardSprite, ParchmentTheme.GetMonogramColor(entry.ModId), Image.Type.Sliced);
                 var tileLe = tile.gameObject.AddComponent<LayoutElement>();
-                tileLe.minWidth = 50f;
-                tileLe.preferredWidth = 50f;
-                tileLe.minHeight = 50f;
-                tileLe.preferredHeight = 50f;
+                tileLe.minWidth = 52f;
+                tileLe.preferredWidth = 52f;
+                tileLe.minHeight = 52f;
+                tileLe.preferredHeight = 52f;
                 tileLe.flexibleHeight = 0f;
                 var letter = UiBuilder.CreateText("L", tile.transform, entry.ModId.Substring(0, 1).ToUpperInvariant(), 24f, ParchmentTheme.CreamTitle, TextAlignmentOptions.Center, FontStyles.Bold, false);
                 UiBuilder.Stretch(letter.rectTransform);
@@ -279,19 +279,29 @@ namespace ModMenu
                 var col = UiBuilder.CreateRect("Col", row.transform);
                 var colLe = col.gameObject.AddComponent<LayoutElement>();
                 colLe.flexibleWidth = 1f;
-                colLe.minHeight = 54f;
+                colLe.minHeight = 58f;
+                colLe.preferredHeight = 58f;
                 colLe.flexibleHeight = 0f;
                 var cvlg = col.gameObject.AddComponent<VerticalLayoutGroup>();
-                cvlg.spacing = 2f;
+                cvlg.spacing = 4f;
                 cvlg.childAlignment = TextAnchor.MiddleLeft;
                 cvlg.childControlWidth = true;
                 cvlg.childControlHeight = true;
                 cvlg.childForceExpandWidth = true;
                 cvlg.childForceExpandHeight = false;
 
-                var topLine = $"{entry.DisplayName}  <size=14><color=#7A6759>({entry.RepoSlug})</color></size>";
-                UiBuilder.CreateText("Title", col, topLine, 18f, ParchmentTheme.InkDark, TextAlignmentOptions.MidlineLeft, FontStyles.Bold, false);
-                UiBuilder.CreateText("Desc", col, isZh ? entry.SummaryZh : entry.SummaryEn, 14f, ParchmentTheme.InkMuted, TextAlignmentOptions.MidlineLeft, FontStyles.Normal, false);
+                var topLine = $"{entry.DisplayName}  <size=13><color=#7A6759>({entry.RepoSlug})</color></size>";
+                var titleTxt = UiBuilder.CreateText("Title", col, topLine, 18f, ParchmentTheme.InkDark, TextAlignmentOptions.MidlineLeft, FontStyles.Bold, false);
+                var ttLe = titleTxt.gameObject.AddComponent<LayoutElement>();
+                ttLe.minHeight = 26f;
+                ttLe.preferredHeight = 26f;
+                ttLe.flexibleHeight = 0f;
+
+                var descTxt = UiBuilder.CreateText("Desc", col, isZh ? entry.SummaryZh : entry.SummaryEn, 14f, ParchmentTheme.InkMuted, TextAlignmentOptions.MidlineLeft, FontStyles.Normal, false);
+                var dtLe = descTxt.gameObject.AddComponent<LayoutElement>();
+                dtLe.minHeight = 22f;
+                dtLe.preferredHeight = 22f;
+                dtLe.flexibleHeight = 0f;
 
                 // Installed / Available pill
                 UiBuilder.CreateBadge(

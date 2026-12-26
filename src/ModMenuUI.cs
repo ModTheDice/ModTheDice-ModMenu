@@ -332,20 +332,14 @@ namespace ModMenu
 
             // Summary badge
             var summaryPill = UiBuilder.CreateImage("SummaryPill", headerImg.transform, ParchmentTheme.PillSprite, ParchmentTheme.Hex("#43332B"), Image.Type.Sliced);
-            var sumHlg = summaryPill.gameObject.AddComponent<HorizontalLayoutGroup>();
-            sumHlg.padding = new RectOffset(18, 18, 4, 4);
-            sumHlg.childAlignment = TextAnchor.MiddleCenter;
-            sumHlg.childControlWidth = true;
-            sumHlg.childControlHeight = true;
-            sumHlg.childForceExpandWidth = true;
-            sumHlg.childForceExpandHeight = false;
             var sumLe = summaryPill.gameObject.AddComponent<LayoutElement>();
             sumLe.minWidth = 286f;
-            sumLe.preferredWidth = 310f;
+            sumLe.preferredWidth = 300f;
             sumLe.minHeight = 36f;
             sumLe.preferredHeight = 36f;
             sumLe.flexibleHeight = 0f;
             _summaryText = UiBuilder.CreateText("SummaryText", summaryPill.transform, "", 16f, ParchmentTheme.Hex("#E7D8B7"), TextAlignmentOptions.Center, FontStyles.Normal, false);
+            UiBuilder.Stretch(_summaryText.rectTransform, 14, 2, 14, 2);
 
             // Flexible spacer
             var spacer = UiBuilder.CreateRect("Spacer", headerImg.transform);
