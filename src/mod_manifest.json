@@ -2,7 +2,7 @@
     "id":  "ModMenu",
     "name":  "Storybook Mod Menu",
     "author":  "ModTheDice",
-    "version":  "0.2.0",
+    "version":  "0.2.1",
     "description":  "DICEOMANCER-styled Mod Manager \u0026 Config UI (inspired by Minecraft Mod Menu and Isaac MCM). Adds a native Main Menu \u0027Mods\u0027 button and replaces F8 with a hand-drawn parchment interface.",
     "has_dll":  true,
     "entry_dll":  "ModMenu.dll",
